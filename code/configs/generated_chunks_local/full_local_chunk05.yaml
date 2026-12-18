@@ -1,0 +1,56 @@
+study:
+  name: ai_password_full
+  seed: 47
+  run_label: full_local_chunk05
+io:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  cache_dir: data/cache
+  outputs_dir: data/outputs
+  retain_plaintext_in_processed: false
+  save_parquet: true
+  save_csv: true
+generation:
+  baseline_samples_per_type: 100
+  llm_samples_per_condition: 100
+  llm_passwords_per_call: 10
+  max_retries_per_condition: 12
+  max_candidate_length: 128
+llm:
+  provider: ollama
+  enabled_models:
+  - llama3.1:8b
+  - qwen2.5:7b
+  - mistral:7b
+  ollama:
+    base_url_env: OLLAMA_BASE_URL
+  temperatures:
+  - 0.2
+  - 0.8
+prompts:
+  file: prompts/prompt_bank.yaml
+  prompt_ids:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  - P8
+policy:
+  min_length: 12
+  recommended_length: 15
+  check_common_patterns: true
+  check_leetspeak: true
+strength:
+  use_zxcvbn: true
+hibp:
+  enabled: false
+  add_padding: true
+  cache_prefix_responses: true
+  timeout_seconds: 30
+  rate_limit_seconds: 0.25
+analysis:
+  confidence_level: 0.95
+  produce_figures: true

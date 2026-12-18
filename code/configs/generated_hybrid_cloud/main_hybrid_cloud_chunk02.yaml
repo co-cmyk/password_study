@@ -1,0 +1,54 @@
+study:
+  name: ai_password_main_hybrid
+  seed: 144
+  run_label: main_hybrid_cloud_chunk02
+io:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  cache_dir: data/cache
+  outputs_dir: data/outputs
+  retain_plaintext_in_processed: false
+  save_parquet: true
+  save_csv: true
+generation:
+  baseline_samples_per_type: 0
+  llm_samples_per_condition: 100
+  llm_passwords_per_call: 20
+  max_retries_per_condition: 15
+  max_candidate_length: 128
+llm:
+  provider: openai
+  enabled_models:
+  - gpt-4o-mini
+  - gpt-4.1-mini
+  openai:
+    api_key_env: OPENAI_API_KEY
+  temperatures:
+  - 0.2
+  - 0.8
+prompts:
+  file: prompts/prompt_bank.yaml
+  prompt_ids:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+policy:
+  min_length: 12
+  recommended_length: 15
+  check_common_patterns: true
+  check_leetspeak: true
+strength:
+  use_zxcvbn: true
+hibp:
+  enabled: false
+  add_padding: true
+  cache_prefix_responses: true
+  timeout_seconds: 30
+  rate_limit_seconds: 0.25
+analysis:
+  confidence_level: 0.95
+  produce_figures: true

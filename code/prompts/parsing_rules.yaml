@@ -1,0 +1,9 @@
+parser:
+  strip_wrapping_quotes: true
+  drop_lines_starting_with:
+    - "here are"
+    - "password"
+    - "note:"
+  remove_list_prefixes: true
+  min_length_candidate: 1
+  max_length_candidate: 256
